@@ -11,15 +11,15 @@ export default function Footer() {
       {/* Left Section: Brand */}
       <div className="footer-left">
         <h3 className="footer-logo">
-          Belly<span>Fuel</span>
+            Food<span>Hub</span>
         </h3>
-        <p className="footer-tagline">Fuel your cravings with happiness 🍔</p>
+        <p className="footer-tagline">Hub for your cravings with happiness 🍔</p>
       </div>
 
       {/* Middle Section: Contact */}
       <div className="footer-contact">
-        <span><FaEnvelope /> bellyfuel@example.com</span>
-        <span><FaPhone /> +91 82858 92541</span>
+        <span><FaEnvelope /> FoodHub@example.com</span>
+        <span><FaPhone /> +91 93197 06876</span>
       </div>
 
       {/* Right Section: Socials & Button */}
@@ -42,7 +42,7 @@ export default function Footer() {
 
       {/* Bottom Strip */}
       <div className="footer-bottom">
-        © {new Date().getFullYear()} <b>BellyFuel</b> • All Rights Reserved
+        © {new Date().getFullYear()} <b>FoodHub</b> • All Rights Reserved
       </div>
 
       {/* ✅ Scoped CSS */}

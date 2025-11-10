@@ -1,55 +1,43 @@
-// const express = require("express");
-// const mongoose = require("mongoose");
-// const cors = require("cors");
-
-// const orderRoutes = require("./Routes/OrderData");
-// const paymentRoutes = require("./Routes/payment");
-
-// const app = express();
-// app.use(cors());
-// app.use(express.json());
-
-// // Connect to MongoDB
-// mongoose.connect("mongodb://localhost:27017/bellyfuel", {
-//   useNewUrlParser: true,
-//   useUnifiedTopology: true,
-// })
-// .then(() => console.log("MongoDB connected"))
-// .catch((err) => console.error("MongoDB connection error:", err));
-
-// // Mount routes
-// app.use("/api", orderRoutes);
-// // app.use("/payment", paymentRoutes);
-
-// const PORT = 5000;
-// app.listen(PORT, () => {
-//   console.log(`Server running on port ${PORT}`);
-// });
-
 const express = require("express");
-const mongoose = require("mongoose");
-const cors = require("cors");
-
-const orderRoutes = require("./Routes/OrderData");
-const paymentRoutes = require("./Routes/payment");
-
 const app = express();
-app.use(cors());
+const mongoDB = require("./db");
+
+// Use dynamic port for deployment
+const port = process.env.PORT || 5000;
+
+// Middleware to parse JSON
 app.use(express.json());
 
-// Connect to MongoDB using environment variable
-mongoose.connect(process.env.MONGO_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
-.then(() => console.log("MongoDB connected"))
-.catch((err) => console.error("MongoDB connection error:", err));
+// ✅ Enable CORS
+app.use((req, res, next) => {
+  res.setHeader("Access-Control-Allow-Origin", "*"); // Replace '*' with frontend URL on Vercel after deployment
+  res.header(
+    "Access-Control-Allow-Headers",
+    "Origin, X-Requested-With, Content-Type, Accept"
+  );
+  res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+  if (req.method === "OPTIONS") return res.sendStatus(200);
+  next();
+});
+
+// Test route
+app.get("/", (req, res) => res.send("Hello World from FoodHub Backend! 👋"));
 
 // Mount routes
-app.use("/api", orderRoutes);
-// app.use("/payment", paymentRoutes);
+app.use("/api", require("./Routes/CreateUser"));
+app.use("/api", require("./Routes/DisplayData"));
+app.use("/api", require("./Routes/OrderData"));
 
-const PORT = process.env.PORT || 5000; // Use dynamic port for deployment
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+const startServer = async () => {
+  try {
+    await mongoDB(); // Wait for MongoDB before starting server
+    app.listen(port, () => {
+      console.log(`🚀 Server running on port ${port}`);
+    });
+  } catch (error) {
+    console.error("❌ Error starting server:", error.message);
+    process.exit(1);
+  }
+};
+
+startServer();

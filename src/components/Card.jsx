@@ -42,7 +42,7 @@ export default function Card(props) {
             alt={foodItem.name}
             className="card-img-top"
             onError={(e) =>
-              (e.target.src = "https://via.placeholder.com/300x200?text=Food")
+              (e.target.src = "https://placehold.co/300x200?text=Food")
             }
           />
           <div className="img-overlay">
@@ -122,7 +122,7 @@ export default function Card(props) {
           background: #ffffff;
           overflow: hidden;
           transition: all 0.3s ease-in-out;
-          width: 20rem; /* 👈 wider card */
+          width: 20rem;
         }
 
         .food-card:hover {
@@ -177,7 +177,6 @@ export default function Card(props) {
           background-color: #f1f1f1;
         }
 
-        /* ✅ Wider Add to Cart Button */
         .add-btn {
           background: linear-gradient(90deg, #ff7043, #e23744);
           color: white;
