@@ -17,7 +17,7 @@ export default function Home() {
 
   const loadData = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/display", {
+      const res = await fetch("https://foodhubbackend-1-cpph.onrender.com/api/display", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
       });
